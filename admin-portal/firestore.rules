@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function role() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role.lower()
+        : '';
+    }
+    function isAdmin() { return role() in ['admin', 'superadmin']; }
+    function isPastor() { return role() == 'pastor'; }
+    function staff() { return isAdmin() || isPastor(); }
+    function shortText(v, n) { return v is string && v.size() <= n; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'member';
+      allow update: if isAdmin() || (request.auth.uid == uid && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // Website content: administrators only. Pastor accounts are deliberately read-only.
+    match /{collection}/{docId} {
+      allow read: if collection in ['siteSettings','branches','ministries','ministryLeaders','events','sermons','announcements','dailyVerses','gallery','mediaLibrary','heroVideos','churchProject'];
+      allow write: if isAdmin() && collection in ['siteSettings','branches','ministries','ministryLeaders','events','sermons','announcements','dailyVerses','gallery','mediaLibrary','heroVideos','churchProject'];
+    }
+
+    match /contactMessages/{messageId} {
+      allow create: if request.resource.data.status == 'new'
+        && shortText(request.resource.data.name, 200)
+        && shortText(request.resource.data.email, 254)
+        && shortText(request.resource.data.message, 5000);
+      allow read: if staff();
+      allow update, delete: if isAdmin();
+    }
+    match /prayerRequests/{messageId} {
+      allow create: if request.resource.data.status == 'new'
+        && shortText(request.resource.data.name, 200)
+        && shortText(request.resource.data.request, 5000);
+      allow read: if staff();
+      allow update, delete: if isAdmin();
+    }
+    // Pastor replies and status changes are performed by authenticated Cloud Functions.
+    match /visitorMessages/{messageId} {
+      allow read: if staff();
+      allow create: if request.resource.data.status == 'new'
+        && shortText(request.resource.data.name, 200)
+        && shortText(request.resource.data.email, 254)
+        && shortText(request.resource.data.message, 5000);
+      allow update, delete: if isAdmin();
+      match /replies/{replyId} {
+        allow read: if staff();
+        allow write: if false;
+      }
+    }
+    match /activityLogs/{logId} {
+      allow read: if staff();
+      allow create, update, delete: if isAdmin();
+    }
+    match /loginHistory/{entryId} {
+      allow read: if isAdmin() || (isPastor() && resource.data.role == 'pastor');
+      allow write: if false;
+    }
+    match /backups/{backupId} {
+      allow read, write: if isAdmin();
+    }
+    match /videoTestimonies/{id} {
+      allow read: if resource.data.status == 'approved' || staff();
+      allow create: if request.resource.data.status == 'pending'
+        && shortText(request.resource.data.name, 200);
+      allow update, delete: if isAdmin();
+    }
+    match /donations/{id} {
+      allow create: if false;
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+    match /{givingCollection}/{id} {
+      allow read: if givingCollection in ['projects','campaigns','givingProjects','givingCampaigns'];
+      allow write: if isAdmin() && givingCollection in ['projects','campaigns','givingProjects','givingCampaigns'];
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

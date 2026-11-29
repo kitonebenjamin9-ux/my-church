@@ -1,0 +1,20 @@
+HEALING TABERNACLE FIREBASE SETUP
+
+1. Open a terminal in the website root (the folder containing firebase.json).
+2. Run: firebase login
+3. Run: firebase use healing-tabernacle-centre-nabw
+4. In functions/: run npm install, then return to the website root.
+5. Enable Email/Password sign-in for staff and members. Also enable Anonymous sign-in for public video testimony uploads.
+6. Create users/{AUTH_UID} documents with role exactly admin or pastor. Never allow public self-assignment of staff roles.
+7. Configure a reCAPTCHA Enterprise site key in js/firebase.js and enable/test Firebase App Check before enforcing it for Firestore and Storage.
+8. Configure Flutterwave test credentials using: firebase functions:secrets:set FLW_SECRET_KEY
+9. Configure the Flutterwave webhook secret using: firebase functions:secrets:set FLW_WEBHOOK_HASH
+10. Create a private Google Cloud Storage bucket for Firestore backups and grant the Functions runtime service account the required export and bucket permissions. Set BACKUP_BUCKET when prompted during deployment.
+11. Run: firebase deploy --only firestore:rules,storage,functions,hosting
+12. Test all staff roles, public forms, uploads, donations and backups before launch.
+
+IMPORTANT:
+- Review PRODUCTION_SETUP_GUIDE.md for the complete setup and security instructions.
+- The browser cannot deploy Firebase by itself. Deployment must be done from an authenticated Firebase CLI environment.
+- Scheduled Cloud Functions and Firestore exports may require a billing-enabled Google Cloud project.
+- Do not put private payment keys or service-account credentials in public JavaScript.

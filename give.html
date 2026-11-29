@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Give | Healing Tabernacle</title>
+<meta name="description" content="Support the work of Healing Tabernacle through MTN Mobile Money, Airtel Money or a direct bank transfer.">
+<link rel="icon" href="assets/logo/favicon.png">
+<!-- CHANGE FONTS HERE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Sow &amp; Support The Vision</span>
+    <h1>Give Online</h1>
+    <p>Thank you for sowing into the work of Healing Tabernacle. Choose an option below to see full details — tap any card for step-by-step instructions.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:0;">
+  <div class="container">
+    <div class="section-heading center reveal">
+      <span class="eyebrow">What Are You Giving Toward?</span>
+      <h2>Ways To Give</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card value-card reveal"><div class="ministry-icon">🙏</div><h3>Tithe</h3><p>Honouring God with the first tenth of your income.</p></div>
+      <div class="card value-card reveal"><div class="ministry-icon">💛</div><h3>Offering</h3><p>A gift above your tithe, given freely as you're led.</p></div>
+      <div class="card value-card reveal"><div class="ministry-icon">🙌</div><h3>Thanksgiving</h3><p>A gift of gratitude for what God has done in your life.</p></div>
+      <div class="card value-card reveal"><div class="ministry-icon">🌍</div><h3>Missions</h3><p>Supporting outreach and missions work beyond our walls.</p></div>
+      <div class="card value-card reveal"><div class="ministry-icon">🏛️</div><h3>Building &amp; Projects</h3><p>Partnering in our building and facility projects.</p></div>
+    </div>
+    <p class="form-note text-center" style="margin-top:24px;">When you give below, simply mention the category (e.g. "Tithe" or "Missions") in your transaction note or reference.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="options-grid">
+
+      <a href="giving-mtn.html" class="option-card fade-up">
+        <div class="option-icon">M</div>
+        <h3>MTN Mobile Money</h3>
+        <p>Give instantly from your MTN line using Mobile Money.</p>
+        <span class="option-more">View details &amp; number</span>
+      </a>
+
+      <a href="giving-airtel.html" class="option-card fade-up-delay-1">
+        <div class="option-icon">A</div>
+        <h3>Airtel Money</h3>
+        <p>Give instantly from your Airtel line using Airtel Money.</p>
+        <span class="option-more">View details &amp; number</span>
+      </a>
+
+      <a href="giving-bank.html" class="option-card fade-up-delay-2">
+        <div class="option-icon">B</div>
+        <h3>Bank Transfer</h3>
+        <p>Give directly from your bank via transfer or deposit.</p>
+        <span class="option-more">View account details</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="international-giving">
+  <div class="container" style="max-width:760px">
+    <div class="section-heading center"><span class="eyebrow">Give From Anywhere</span><h2>International Online Giving</h2>
+      <p>Make a secure donation from your country using the payment methods available at checkout. Your gift is recorded as pending until the payment provider confirms it.</p>
+    </div>
+    <div class="card" style="padding:clamp(22px,4vw,38px)">
+      <form id="internationalGivingForm" class="cms-form">
+        <div class="grid grid-2" style="gap:16px">
+          <div class="form-group"><label for="donorName">Full name</label><input id="donorName" name="name" autocomplete="name" maxlength="100" required></div>
+          <div class="form-group"><label for="donorEmail">Email address</label><input id="donorEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        </div>
+        <div class="grid grid-2" style="gap:16px">
+          <div class="form-group"><label for="donorPhone">Phone (optional)</label><input id="donorPhone" name="phone" autocomplete="tel" maxlength="30"></div>
+          <div class="form-group"><label for="donationCurrency">Currency</label><select id="donationCurrency" name="currency"><option value="UGX">UGX — Uganda Shillings</option><option value="USD">USD — US Dollars</option><option value="EUR">EUR — Euros</option><option value="GBP">GBP — British Pounds</option><option value="KES">KES — Kenya Shillings</option><option value="TZS">TZS — Tanzania Shillings</option><option value="RWF">RWF — Rwanda Francs</option><option value="ZAR">ZAR — South African Rand</option><option value="GHS">GHS — Ghana Cedis</option><option value="NGN">NGN — Nigerian Naira</option></select></div>
+        </div>
+        <div class="grid grid-2" style="gap:16px">
+          <div class="form-group"><label for="donationAmount">Donation amount</label><input id="donationAmount" name="amount" type="number" min="1" max="100000000" step="0.01" required placeholder="Enter amount"></div>
+          <div class="form-group"><label for="donationDesignation">Giving toward</label><select id="donationDesignation" name="designation"><option>General Ministry</option><option>Tithe</option><option>Offering</option><option>Thanksgiving</option><option>Missions & Outreach</option><option>Building & Projects</option><option>Youth Ministry</option><option>Children Ministry</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="donationSubmit" style="width:100%;justify-content:center">Continue to Secure Checkout</button>
+        <p id="donationMessage" class="form-note" role="status" aria-live="polite" style="margin-top:14px"></p>
+        <p class="form-note">The final payment methods, exchange rate, fees and availability are shown by the payment provider before you confirm. Do not submit card details on this website. A donation is counted as confirmed only after server-side payment verification.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container text-center reveal">
+    <span class="eyebrow">Give In Person</span>
+    <h2>Giving At A Service</h2>
+    <p style="max-width:560px;margin:14px auto 30px;">
+      <!-- CHANGE TEXT HERE if in-person offering baskets/points are used -->
+      You're also welcome to give during any of our services — offering baskets are passed around, and our welcome team can point you to the giving table.
+    </p>
+    <a href="contact.html" class="btn btn-outline">Plan Your Visit</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/htm-platform.js"></script>
+<script type="module" src="js/international-giving.js"></script>
+</body>
+</html>

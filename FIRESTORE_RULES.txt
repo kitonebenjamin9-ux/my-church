@@ -1,0 +1,3 @@
+# DEPRECATED REFERENCE FILE
+
+The active Firestore rules are in `firestore.rules` and are referenced by `firebase.json`. Deploy that file; do not copy old rules from this text file.

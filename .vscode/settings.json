@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    "**/index.html": false,
+    "**/*.html": false,
+    "**/*.css": false,
+    "**/*.js": false,
+    "**/*.json": false,
+    "**/*.md": false
+  },
+  "explorer.excludeGitIgnore": false,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.firebase": true
+  }
+}

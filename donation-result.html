@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Donation Status | Healing Tabernacle Ministries</title><link rel="icon" href="assets/logo/favicon.png"><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="site-header"></div><main class="container" style="max-width:760px;padding:70px 20px;min-height:55vh"><section class="card" style="padding:clamp(24px,5vw,48px);text-align:center"><span class="eyebrow">International Giving</span><h1>Checking Your Donation</h1><p id="donationResult" role="status" aria-live="polite">We are securely checking the payment with the payment provider. Please keep this page open.</p><a href="give.html" class="btn btn-primary">Return to Giving</a></section></main><div id="site-footer"></div><script src="js/config.js"></script><script src="js/main.js"></script><script type="module">
+const status=document.getElementById('donationResult');
+const params=new URLSearchParams(location.search);
+const txRef=params.get('tx_ref')||'';
+const transactionId=params.get('transaction_id')||'';
+const providerStatus=params.get('status')||'';
+if(providerStatus!=='successful'||!txRef||!transactionId){status.textContent='The payment was not confirmed on the return page. If you completed the payment, contact the church with your transaction reference: '+(txRef||'not provided')+'.';}
+else{try{if(!appCheck)throw new Error('Secure verification is not configured.');const token=await getToken(appCheck,false);const r=await fetch('https://us-central1-healing-tabernacle-centre-nabw.cloudfunctions.net/verifyDonation',{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-AppCheck':token.token},body:JSON.stringify({tx_ref:txRef,transaction_id:transactionId})});const data=await r.json();if(r.ok&&data.status==='verified'){status.textContent=`Thank you. Your donation of ${data.amount} ${data.currency} has been verified. Reference: ${txRef}.`; }else{status.textContent=(data.message||'Your payment is not verified yet.')+' Your reference is '+txRef+'. Please wait a little and contact the church if this status does not change.';}}catch(e){console.error(e);status.textContent='We could not check the payment just now. Your donation is not marked as confirmed. Please contact the church with reference '+txRef+'.';}}
+</script></body></html>

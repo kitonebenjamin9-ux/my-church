@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sermons | Healing Tabernacle</title>
+<meta name="description" content="Watch and catch up on messages from Healing Tabernacle.">
+<link rel="icon" href="assets/logo/favicon.png">
+<!-- CHANGE FONTS HERE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Grow In The Word</span>
+    <h1>Sermons &amp; Messages</h1>
+    <p>Missed a Sunday, or want to revisit a message? Catch up right here.</p>
+  </div>
+</section>
+
+<!-- ============================= FEATURED SERMON ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Latest Message</span>
+      <h2>Previous Sunday Services</h2>
+    </div>
+    <div class="video-frame reveal">
+      <!-- CHANGE SERMON VIDEO HERE — paste a YouTube/Vimeo "embed" URL,
+           or swap the <iframe> for a <video> tag pointing to
+           assets/videos/service.mp4 if you host the file yourself -->
+      <div class="sermon-video-placeholder"><h3>Sunday Service Video</h3><p>The latest Sunday service link will appear here when the church administrator publishes it. You can add the YouTube or video link from the Admin Dashboard.</p><a class="btn btn-primary" href="admin-login.html">Staff Sign In</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SERMON LIBRARY ============================= -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Message Archive</span>
+      <h2>Previous Sundays</h2>
+      <p>Browse previous Sunday services. The archive is designed for service links, dates, preacher names, notes and recordings entered by authorised church administrators.</p>
+    </div>
+
+    <div class="sermon-filters reveal" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;">
+      <input type="search" id="sermon-search" placeholder="Search sermons..." style="flex:1;min-width:200px;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-border);font-family:var(--font-body);">
+      <select id="sermon-preacher" style="padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-border);font-family:var(--font-body);">
+        <option value="all">All Preachers</option>
+        <option value="Bishop Richard Kabenge">Bishop Richard Kabenge</option>
+      </select>
+      <select id="sermon-topic" style="padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-border);font-family:var(--font-body);">
+        <option value="all">All Topics</option>
+        <option value="Healing">Healing</option>
+        <option value="Faith">Faith</option>
+        <option value="Community">Community</option>
+      </select>
+    </div>
+
+    <div class="grid grid-3" id="sermon-grid" data-sunday-archive><article class="card"><div class="card-media"><img src="assets/images/sermon-1.jpg" alt="Sunday worship service"><div class="play-badge"><span>▶</span></div></div><div class="card-body"><span class="card-date">Archive ready</span><h3>Previous Sunday Services</h3><p>As the church team adds each Sunday service link, it can be listed here with its date, message title, preacher and recording.</p><a class="card-link" href="admin-login.html">Administrator sign in →</a></div></article></div>
+    <p id="sermon-empty" class="form-note text-center" style="display:none;margin-top:20px;">No published Sunday services yet.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sermons.js"></script>
+<script type="module" src="js/sunday-archive.js"></script>
+<script type="module" src="js/htm-platform.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CHANGE DOMAIN HERE (all <loc> below) once the site is deployed to its real domain -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://healingtabernacleministries.vercel.app/index.html</loc><lastmod>2026-08-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/about.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/pastors.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/visit.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/events.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/sermons.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/ministries.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/children.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/youth.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/worship.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/outreach.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/men.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/women.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/testimonies.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/give.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/giving-mtn.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/giving-airtel.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/giving-bank.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/livestream.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/daily-word.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/join.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/prayer.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/faq.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/contact.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/notifications.html</loc><lastmod>2026-08-09</lastmod><priority>0.6</priority></url>
+<url><loc>https://healingtabernacleministries.vercel.app/equippers-tv.html</loc></url><url><loc>https://healingtabernacleministries.vercel.app/discipleship.html</loc></url><url><loc>https://healingtabernacleministries.vercel.app/donor-portal.html</loc></url><url><loc>https://healingtabernacleministries.vercel.app/church-finder.html</loc></url><url><loc>https://healingtabernacleministries.vercel.app/visitor-center.html</loc></url>  <url><loc>https://healingtabernacleministries.vercel.app/next-steps.html</loc><priority>0.7</priority></url>
+  <url><loc>https://healingtabernacleministries.vercel.app/giving-transparency.html</loc><priority>0.7</priority></url>
+</urlset>

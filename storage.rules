@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function role() {
+      return signedIn() && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        ? firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role
+        : '';
+    }
+    function isAdmin() { return role() == 'admin'; }
+    function isStaff() { return role() in ['admin','pastor']; }
+
+    // Public testimony submissions are write-only for visitors; staff review them in the CMS.
+    match /testimonySubmissions/{uid}/{fileName} {
+      allow create: if signedIn() && request.auth.uid == uid && request.resource != null
+        && ((request.resource.contentType.matches('video/.*') && request.resource.size < 100 * 1024 * 1024)
+          || (request.resource.contentType.matches('image/.*') && request.resource.size < 10 * 1024 * 1024));
+      allow read: if (signedIn() && request.auth.uid == uid) || isStaff();
+      allow update, delete: if isAdmin();
+    }
+
+    match /church/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /media/audio/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /media/pdfs/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /media/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

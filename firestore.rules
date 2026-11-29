@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function profileRole() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : '';
+    }
+    function isAdmin() { return profileRole() == 'admin'; }
+    function isPastor() { return profileRole() == 'pastor'; }
+    function isStaff() { return isAdmin() || isPastor(); }
+    function validPrayerRequest() {
+      return request.resource.data.keys().hasOnly(['uid','name','email','request','category','isPrivate','wantsPrayerPartner','status','createdAt'])
+        && request.resource.data.request is string
+        && request.resource.data.request.size() >= 5
+        && request.resource.data.request.size() <= 5000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.category in ['Healing','Family','Finances','Guidance','Salvation','Thanksgiving','Other']
+        && request.resource.data.isPrivate is bool
+        && request.resource.data.wantsPrayerPartner is bool
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.createdAt == request.time
+        && (request.resource.data.uid == null || (signedIn() && request.resource.data.uid == request.auth.uid));
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'member';
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // Publicly readable church content. Only administrators can publish or edit it.
+    match /{collection}/{id} {
+      allow read: if collection in ['siteSettings','branches','ministries','ministryLeaders','events','sermons','announcements','dailyVerses','gallery','mediaLibrary','heroVideos','churchProject'];
+      allow write: if isAdmin() && collection in ['siteSettings','branches','ministries','ministryLeaders','events','sermons','announcements','dailyVerses','gallery','mediaLibrary','heroVideos','churchProject'];
+    }
+
+    match /notifications/{id} {
+      allow read: if isStaff();
+      allow create: if false; // Cloud Functions use Admin SDK to create notifications.
+      allow update, delete: if isAdmin();
+    }
+
+    match /adminActivity/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff() && request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Payment records are written only by trusted Cloud Functions after server-side verification.
+    match /donations/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.email == request.auth.token.email && resource.data.status == 'verified');
+      allow write: if false;
+    }
+
+    match /videoTestimonies/{id} {
+      allow read: if resource.data.status == 'approved' || isStaff();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.videoUrl is string && request.resource.data.videoUrl.size() <= 2048;
+      allow update, delete: if isAdmin();
+    }
+
+    match /contactMessages/{id} {
+      allow create: if request.resource.data.status == 'new'
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() <= 254
+        && request.resource.data.message is string && request.resource.data.message.size() >= 3
+        && request.resource.data.message.size() <= 5000;
+      allow read, update, delete: if isStaff();
+    }
+
+    match /registrations/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','phone','branch','interest','message','consent','createdAt','status'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() <= 254
+        && request.resource.data.status == 'new'
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isStaff();
+    }
+
+    match /eventRegistrations/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isStaff());
+      allow update, delete: if isStaff();
+    }
+
+    match /learningProgress/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['completedLessons','readingPlan','updatedAt'])
+        && request.resource.data.completedLessons is list;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /prayerRequests/{id} {
+      allow create: if validPrayerRequest();
+      allow read: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isStaff();
+    }
+  }
+}
